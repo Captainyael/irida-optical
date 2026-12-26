@@ -345,8 +345,9 @@ async function campaign() {
     video.preload = 'auto';
     video.tabIndex = -1;
     video.disablePictureInPicture = true;
-    video.addEventListener('playing',() => video.classList.add('playing'));
-    video.addEventListener('error',() => {delete clips[index];video.remove()});
+    // The photo is hidden once the video plays, or it shows through the video's soft edge.
+    video.addEventListener('playing',() => {video.classList.add('playing');layer.classList.add('has-video')});
+    video.addEventListener('error',() => {delete clips[index];layer.classList.remove('has-video');video.remove()});
     clips[index] = video;
     layer.append(video);
   }
