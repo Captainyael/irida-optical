@@ -77,7 +77,7 @@ function showLens(name) {
 for (const button of lensButtons) button.onclick = () => showLens(button.dataset.lens);
 $('#studio .lens-picker').hidden = false;
 showLens(lensButtons[0].dataset.lens);
-// Reels: one row to swipe. A tap opens Instagram's own player; it loads only then.
+// Reels: one row to swipe. A tap opens Facebook's own player, muted; it loads only then.
 const reelRow = $('.reels'), reelView = $('#reel-view');
 let opener;
 const reelSteps = all('.reel-step');
@@ -98,13 +98,14 @@ for (const link of all('.reels a[data-reel]')) link.onclick = event => {
   event.preventDefault();
   opener = link;
   const player = document.createElement('iframe');
-  player.src = 'https://www.instagram.com/reel/' + link.dataset.reel + '/embed/';
   player.title = link.getAttribute('aria-label');
   player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
   player.allowFullscreen = true;
-  $('.reel-frame').replaceChildren(player);
   $('.reel-link').href = link.href;
+  $('.reel-frame').replaceChildren(player);
   showPanel(reelView,link);
+  const video = 'https://www.facebook.com/reel/' + link.dataset.reel + '/';
+  player.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(video) + '&show_text=false&mute=1&autoplay=1&width=' + $('.reel-frame').clientWidth;
 };
 const panelSources = new WeakMap();
 function showPanel(dialog,source) {
