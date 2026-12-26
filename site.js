@@ -313,7 +313,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
 // Keep the HTML poster visible while individual slides decode.
 async function campaign() {
   const film = $('.film'), controls = $('.controls');
-  const shots = [$('.shot'), ...['shop-1b','irida-shades','shop-2','portrait-male','shop-3','irida-cover'].map(file => {
+  const shots = [$('.shot'), ...['shop-2','irida-shades','shop-3','portrait-male','shop-1b','irida-cover'].map(file => {
     const img = new Image();
     img.className = 'shot';
     img.alt = '';
@@ -328,7 +328,7 @@ async function campaign() {
   }
   const duration = 6800;
   // Video slides, by position, with how long each one stays (ms). Their photo shows until the video plays.
-  const clipTimes = {1:5700,3:7600,5:7000};
+  const clipTimes = {1:7600,3:7000,5:5700};
   const clips = {};
   const canPlayClips = !navigator.connection?.saveData;
   const stay = index => clips[index] ? clipTimes[index] : duration;
