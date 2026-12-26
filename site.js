@@ -317,7 +317,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
 // Keep the HTML poster visible while individual slides decode.
 async function campaign() {
   const film = $('.film'), controls = $('.controls');
-  const shots = [$('.shot'), ...['irida-shades','portrait-male','irida-cover'].map(file => {
+  const shots = [$('.shot'), ...['shop-1','irida-shades','shop-2','portrait-male','irida-cover'].map(file => {
     const img = new Image();
     img.className = 'shot';
     img.alt = '';
@@ -331,10 +331,42 @@ async function campaign() {
     return order[(order.indexOf(current) + step + order.length) % order.length];
   }
   const duration = 6800;
+  // Video slides, by position, with how long each one stays (ms). Their photo shows until the video plays.
+  const clipTimes = {1:8000,3:5650};
+  const clips = {};
+  const canPlayClips = !navigator.connection?.saveData;
+  const stay = index => clips[index] ? clipTimes[index] : duration;
+  function addClip(index, layer) {
+    if (!clipTimes[index] || !canPlayClips) return;
+    const video = document.createElement('video');
+    video.className = 'shot clip';
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.tabIndex = -1;
+    video.disablePictureInPicture = true;
+    video.addEventListener('playing',() => video.classList.add('playing'));
+    video.addEventListener('error',() => {delete clips[index];video.remove()});
+    clips[index] = video;
+    layer.append(video);
+  }
+  const running = () => ready().length >= 2 && !paused && visible && !document.hidden && !$('dialog[open]');
+  function syncClips() {
+    const active = running();
+    for (const [key,video] of Object.entries(clips)) {
+      const i = Number(key);
+      // Download a video only when it is on screen or next.
+      if (active && !video.src && (i === current || i === neighbour(1))) video.src = 'assets/' + shots[i].src.split('/').pop().replace('.jpg','.mp4');
+      if (active && video.src && !video.ended && (i === current || fading && i === previous)) video.play().catch(()=>{});
+      else video.pause();
+    }
+  }
   let current = -1, previous = -1, elapsed = 0, last, raf, fading = false, visible = true, paused = reduced.matches;
   const moves = [
     ['scale(1)','scale(1.105) translateX(-1.5%)'],
+    ['none','none'],
     ['scale(1)','scale(1.05)'],
+    ['none','none'],
     ['scale(1.10) translateY(-1%)','scale(1.01)'],
     ['scale(1)','scale(1.055)']
   ];
@@ -355,6 +387,7 @@ async function campaign() {
       if (mix === 1) {
         layers[previous].style.opacity = 0;
         fading = false;
+        syncClips();
       }
     }
     paths[current].currentTime = reduced.matches ? 0 : elapsed;
@@ -373,19 +406,20 @@ async function campaign() {
       img.style.opacity = Number(i === (transition ? previous : current));
     });
     elapsed = 0;
-
-
+    if (clips[current]?.src) clips[current].currentTime = 0;
+    syncClips();
   }
   function tick(now) {
     if (last) elapsed += Math.min(80,now-last);
     last = now;
-    if (elapsed >= duration) select(neighbour(1),true);
+    if (elapsed >= stay(current)) select(neighbour(1),true);
     render();
     raf = requestAnimationFrame(tick);
   }
   function sync() {
     cancelAnimationFrame(raf);
-    if (ready().length >= 2 && !paused && visible && !document.hidden && !$('dialog[open]')) {
+    syncClips();
+    if (running()) {
       last = performance.now();
       raf = requestAnimationFrame(tick);
     }
@@ -471,6 +505,7 @@ async function campaign() {
     layer.className = 'scene';
     layer.style.opacity = 0;
     layer.append(img);
+    addClip(i,layer);
     film.append(layer);
     layers[i] = layer;
     paths[i] = img.animate(moves[i].map(transform => ({transform})),
