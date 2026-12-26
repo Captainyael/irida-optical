@@ -317,7 +317,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
 // Keep the HTML poster visible while individual slides decode.
 async function campaign() {
   const film = $('.film'), controls = $('.controls');
-  const shots = [$('.shot'), ...['irida-shades','scene0','portrait-male','irida-cover'].map(file => {
+  const shots = [$('.shot'), ...['irida-shades','portrait-male','irida-cover'].map(file => {
     const img = new Image();
     img.className = 'shot';
     img.alt = '';
@@ -335,7 +335,6 @@ async function campaign() {
   const moves = [
     ['scale(1)','scale(1.105) translateX(-1.5%)'],
     ['scale(1)','scale(1.05)'],
-    ['scale(1.01)','scale(1.08) translateX(1.5%)'],
     ['scale(1.10) translateY(-1%)','scale(1.01)'],
     ['scale(1)','scale(1.055)']
   ];
