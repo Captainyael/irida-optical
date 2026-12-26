@@ -332,7 +332,7 @@ async function campaign() {
   }
   const duration = 6800;
   // Video slides, by position, with how long each one stays (ms). Their photo shows until the video plays.
-  const clipTimes = {1:8000,3:5650};
+  const clipTimes = {1:9600,3:7600};
   const clips = {};
   const canPlayClips = !navigator.connection?.saveData;
   const stay = index => clips[index] ? clipTimes[index] : duration;
@@ -356,7 +356,7 @@ async function campaign() {
     for (const [key,video] of Object.entries(clips)) {
       const i = Number(key);
       // Download a video only when it is on screen or next.
-      if (active && !video.src && (i === current || i === neighbour(1))) video.src = 'assets/' + shots[i].src.split('/').pop().replace('.jpg','.mp4');
+      if (active && !video.src && (i === current || i === neighbour(1))) video.src = 'assets/' + shots[i].src.split('/').pop().replace('.jpg','.mp4?v=2');
       if (active && video.src && !video.ended && (i === current || fading && i === previous)) video.play().catch(()=>{});
       else video.pause();
     }
@@ -512,7 +512,7 @@ async function campaign() {
       {duration:duration+1200,fill:'both'});
     paths[i].pause();
     paths[i].currentTime = 0;
-    dots[i].hidden = false;
+    if (dots[i]) dots[i].hidden = false;
     if (current < 0) { select(i); render(); }
     if (controls.hidden && ready().length >= 2) {
       controls.hidden = false;
