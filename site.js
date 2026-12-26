@@ -77,129 +77,34 @@ function showLens(name) {
 for (const button of lensButtons) button.onclick = () => showLens(button.dataset.lens);
 $('#studio .lens-picker').hidden = false;
 showLens(lensButtons[0].dataset.lens);
-const items = all('.item');
-let gallery = all('.item > a');
-let prepareGridReveal = () => {};
-let finishGridReveal = () => {};
-let gridRevision = 0;
-let gridMoving = false;
-function updateGrid(){
-  const revision = ++gridRevision;
-  gridMoving = true;
-  prepareGridReveal();
-  const before = new Map(items.filter(item=>!item.hidden).map(item=>[item,item.getBoundingClientRect()]));
-  items.forEach(stopEffect);
-  const group = $('.filters [aria-pressed=true]').textContent;
-  const sort = $('#order').selectedIndex;
-  const value = item => sort===1 ? item.querySelector('h3').textContent : item.dataset.color;
-  items.sort((a,b)=>sort ? value(a).localeCompare(value(b)) : a.dataset.index-b.dataset.index);
-  items.forEach(item=>{
-    item.hidden = group!=='All' && group!==item.dataset.group;
-    $('.mosaic').append(item);
-  });
-  gallery = all('.item:not([hidden]) > a');
-  const positions = gallery.map(a=>a.parentElement.getBoundingClientRect());
-  gallery.forEach((a,i)=>{
-    const card = a.parentElement, from = before.get(card), to = positions[i];
-    if (from) {
-      const x = from.left-to.left, y = from.top-to.top;
-      if (x||y) move(card,[{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}],320,travel);
-    } else {
-      move(card,[{clipPath:'inset(0 0 18% 0)',opacity:0},{clipPath:'inset(0)',opacity:1}],245,easeOut,i*30);
-    }
-  });
-  // A newer sort or filter owns the final layout if it interrupts this one.
-  const moves = items.map(card=>motion.get(card)?.finished).filter(Boolean);
-  Promise.allSettled(moves).then(()=>{
-    if (revision !== gridRevision) return;
-    gridMoving = false;
-    finishGridReveal();
-  });
-}
-all('.filters button').forEach(button=>button.onclick=()=>{
-  all('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===button));
-  updateGrid();
-});
-$('#order').onchange=updateGrid;
-const products = [
-  {name:'Kai',price:null,shape:'Angular',description:'Fine rims trace a faceted outline around each lens.',colours:{Silver:'kai-silver',Rose:'kai-rose'}},
-  {name:'Miles',price:null,shape:'Rectangular',description:'A double bridge sits above softly squared lenses.',colours:{Silver:'miles-silver',Dark:'miles-dark'}},
-  {name:'Cat-eye',price:null,shape:'Cat-eye',description:'A bold black brow line lifts at the outer corners.',colours:{Black:'black'}},
-  {name:'Soft square',price:null,shape:'Soft square',description:'Rounded corners soften the broad, squared outline.',colours:{Brown:'brown',Honey:'honey'}},
-  {name:'Upswept',price:null,shape:'Upswept',description:'Translucent blush rims sweep upward at the temples.',colours:{Blush:'clear'}}
-];
-const currency = price => '₱' + price.toLocaleString('en-PH');
-// Set product.price to an approved peso amount to display it in both places.
-function priceContent(product) {
-  if (product.price != null) return document.createTextNode(currency(product.price));
-  const link = document.createElement('a');
-  link.href = 'https://m.me/IridaOptical';
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = 'Message us for price';
-  return link;
-}
-const detail = $('#detail'), viewer = $('#viewer');
+// Reels: one row to swipe. A tap opens Instagram's own player; it loads only then.
+const reelRow = $('.reels'), reelView = $('#reel-view');
 let opener;
-function openListing(link) {
-  const file = link.getAttribute('href').split('/').pop().replace('.jpg','');
-  const product = products.find(p=>Object.values(p.colours).includes(file));
-  if (!product) return;
+const reelSteps = all('.reel-step');
+function updateSteps() {
+  const end = reelRow.scrollWidth - reelRow.clientWidth;
+  reelSteps.forEach(button => {
+    button.hidden = end < 4;
+    button.disabled = button.dataset.step < 0 ? reelRow.scrollLeft < 4 : reelRow.scrollLeft > end - 4;
+  });
+}
+for (const button of reelSteps) button.onclick = () =>
+  reelRow.scrollBy({left:button.dataset.step * reelRow.clientWidth * .8,behavior:reduced.matches ? 'auto' : 'smooth'});
+reelRow.addEventListener('scroll',updateSteps,{passive:true});
+window.addEventListener('resize',updateSteps);
+updateSteps();
+for (const link of all('.reels a[data-reel]')) link.onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
   opener = link;
-  $('#frame-name').textContent = product.name;
-  $('#frame-price').replaceChildren(priceContent(product));
-  $('#frame-description').textContent = product.description;
-  $('#frame-shape').textContent = product.shape;
-  const choices = $('#frame-colours');
-  choices.replaceChildren();
-  function selectColour(colour) {
-    const image = $('#frame-photo');
-    const url = 'assets/' + product.colours[colour] + '.jpg';
-    const wrap = image.parentElement;
-    wrap.querySelector('.old-photo')?.remove();
-    if (detail.open && !reduced.matches && image.complete && image.getAttribute('src') !== url) {
-      const overlay = image.cloneNode();
-      overlay.removeAttribute('id');
-      overlay.className = 'old-photo';
-      overlay.alt = '';
-      wrap.append(overlay);
-      image.src = url;
-      image.decode().then(()=>{
-        if (!overlay.isConnected || reduced.matches) return overlay.remove();
-        const fade = overlay.animate([{opacity:1},{opacity:0}],{duration:220,easing:easeOut,fill:'forwards'});
-        fade.finished.then(()=>overlay.remove(),()=>overlay.remove());
-      },()=>overlay.remove());
-    } else image.src = url;
-    image.alt = product.name + ' in ' + colour;
-    for (const button of choices.children) button.setAttribute('aria-pressed',button.textContent===colour);
-  }
-  for (const colour of Object.keys(product.colours)) {
-    const button = document.createElement('button');
-    button.textContent = colour;
-    button.onclick = () => selectColour(colour);
-    choices.append(button);
-  }
-  selectColour(Object.keys(product.colours).find(c=>product.colours[c]===file));
-  showPanel(detail,link);
-  $('.listing-scroll').scrollTop = 0;
-}
-for (const link of gallery) {
-  link.setAttribute('aria-haspopup','dialog');
-  const name = link.parentElement.querySelector('h3')?.textContent;
-  if (name) {
-    const product = products.find(p=>p.name===name);
-    const price = document.createElement('p');
-    price.className = 'card-price';
-    price.append(priceContent(product));
-    link.parentElement.append(price);
-    link.setAttribute('aria-label',name+' in '+link.parentElement.dataset.color);
-  }
-  link.onclick = event => {event.preventDefault();openListing(link)};
-}
-$('#enlarge').onclick = () => {
-  $('#viewer img').src = $('#frame-photo').src;
-  $('#viewer img').alt = $('#frame-photo').alt;
-  showPanel(viewer,$('#enlarge'));
+  const player = document.createElement('iframe');
+  player.src = 'https://www.instagram.com/reel/' + link.dataset.reel + '/embed/';
+  player.title = link.getAttribute('aria-label');
+  player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+  player.allowFullscreen = true;
+  $('.reel-frame').replaceChildren(player);
+  $('.reel-link').href = link.href;
+  showPanel(reelView,link);
 };
 const panelSources = new WeakMap();
 function showPanel(dialog,source) {
@@ -221,7 +126,7 @@ function hidePanel(dialog) {
   const finish=()=>{dialog.close();dialog.classList.remove('closing')};
   if(animation) animation.finished.then(finish,finish);else finish();
 }
-for (const dialog of [detail,viewer]) {
+for (const dialog of [reelView]) {
   dialog.addEventListener('cancel',event=>{event.preventDefault();hidePanel(dialog)});
   dialog.addEventListener('keydown',event=>{
     if(event.key==='Escape'){
@@ -234,13 +139,13 @@ for (const dialog of [detail,viewer]) {
   dialog.addEventListener('click',event=>{
     if (event.target===dialog) hidePanel(dialog);
   });
-  dialog.addEventListener('close',()=> (dialog===viewer ? $('#enlarge') : opener)?.focus({preventScroll:true}));
+  dialog.addEventListener('close',()=>{$('.reel-frame').replaceChildren();opener?.focus({preventScroll:true})});
 }
 
 // Observe layout boxes; transforms only decorate their children or their entry.
 if ('IntersectionObserver' in window && Element.prototype.animate) {
   const played = new WeakSet(), effects = new Map();
-  const selector='#services > div,#services li,#studio > div,#gallery .heading,#gallery .tools,.item,#visit .still,#visit h2,#visit li,#prices > div,#branches > div:first-child,.branch,#faq > div:first-child,#faq details';
+  const selector='#services > div,#services li,#studio > div,#gallery .heading,#gallery .reel-row,#visit .still,#visit h2,#visit li,#prices > div,#branches > div:first-child,.branch,#faq > div:first-child,#faq details';
   const nodes=all(selector), ready=new Set();
   function show(el) {
     ready.delete(el);
@@ -250,13 +155,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       show(el);
       played.add(el);
       let transform='translateY(28px)',delay=0,blur=false;
-      if (el.matches('.item')) {
-        const siblings=items.filter(item=>!item.hidden);
-        const col=siblings.indexOf(el)%getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length;
-        const last=getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length-1;
-        transform=col===0?'translateX(-60px)':col===last?'translateX(60px)':transform;
-        delay=75*col;
-      } else if(el.matches('.branch,details,li')) {
+      if(el.matches('.branch,details,li')) {
         delay=75*[...el.parentElement.children].filter(e=>e.tagName===el.tagName).indexOf(el);
       } else if(el.matches('figure,.still')) {
         transform='scale(.96) translateX(56px)';
@@ -272,7 +171,6 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
     const height=document.documentElement.clientHeight, jumped=Math.abs(scrollY-lastY)>height*.55;
     lastY=scrollY;
     for(const el of nodes) {
-      if (gridMoving && el.matches(".item")) continue;
       const box=el.getBoundingClientRect();
       if(reduced.matches || !box.height || el.matches(':focus-within')) {
         show(el);effects.get(el)?.cancel();effects.delete(el);continue;
@@ -296,15 +194,6 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
   window.addEventListener('resize',update);
   window.addEventListener('hashchange',update);
   document.addEventListener('focusin',update);
-  prepareGridReveal = () => {
-    for (const card of items) {
-      show(card);
-      effects.get(card)?.cancel();
-      effects.delete(card);
-      played.delete(card);
-    }
-  };
-  finishGridReveal = update;
   reduced.addEventListener('change',update);
   new ResizeObserver(update).observe(document.body);
   update();
