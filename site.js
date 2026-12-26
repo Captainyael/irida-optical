@@ -75,7 +75,7 @@ function showLens(name) {
   }
 }
 for (const button of lensButtons) button.onclick = () => showLens(button.dataset.lens);
-$('#studio .finishes').hidden = false;
+$('#studio .lens-picker').hidden = false;
 showLens(lensButtons[0].dataset.lens);
 const items = all('.item');
 let gallery = all('.item > a');
