@@ -203,7 +203,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
 // Keep the HTML poster visible while individual slides decode.
 async function campaign() {
   const film = $('.film'), controls = $('.controls');
-  const shots = [$('.shot'), ...['shop-2','irida-shades','shop-3','portrait-male','shop-4','irida-model','shop-5','irida-cover'].map(file => {
+  const shots = [$('.shot'), ...['shop-2','irida-shades','shop-3','portrait-male','shop-4','irida-cover','shop-5b'].map(file => {
     const img = new Image();
     img.className = 'shot';
     img.alt = '';
@@ -256,9 +256,8 @@ async function campaign() {
     ['none','none'],
     ['scale(1.10) translateY(-1%)','scale(1.01)'],
     ['none','none'],
-    ['none','none'],
-    ['none','none'],
-    ['scale(1)','scale(1.055)']
+    ['scale(1)','scale(1.055)'],
+    ['none','none']
   ];
   // Scrub paused keyframes with one clock so pause freezes every layer.
   const beam = $('.light').animate([
