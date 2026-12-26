@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="assets/fonts/InterVariable.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261226h">
+<link rel="stylesheet" href="style.css?v=20261226i">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,6 +39,7 @@
       "@type": "Optician",
       "@id": "https://iridaoptical.com/#mandaluyong",
       "name": "Irida Optical - Mandaluyong",
+      "telephone": "+639462163090",
       "url": "https://iridaoptical.com/#branches",
       "image": "https://iridaoptical.com/assets/irida-cover.jpg",
       "parentOrganization": { "@id": "https://iridaoptical.com/#organization" },
@@ -61,6 +62,7 @@
       "@type": "Optician",
       "@id": "https://iridaoptical.com/#marikina",
       "name": "Irida Optical - Marikina",
+      "telephone": "+639462805967",
       "url": "https://iridaoptical.com/#branches",
       "image": "https://iridaoptical.com/assets/irida-cover.jpg",
       "parentOrganization": { "@id": "https://iridaoptical.com/#organization" },
@@ -83,7 +85,7 @@
   ]
 }
 </script>
-<script defer src="site.js?v=20261226h"></script>
+<script defer src="site.js?v=20261226i"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -95,7 +97,7 @@
 <header>
 <a href="#top" class="logo"><img src="assets/logo.svg" width="220" height="140" alt="Irida Optical home"></a>
 <button hidden id="toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
-<nav id="nav" aria-label="Main"><a href="#top" aria-current="location">Home</a><a href="#gallery">Gallery</a><a href="#visit">Your visit</a><a href="#prices">Prices</a><a href="#branches">Branches</a><a href="#faq">FAQ</a></nav>
+<nav id="nav" aria-label="Main"><a href="#top" aria-current="location">Home</a><a href="#gallery">Gallery</a><a href="#visit">Your visit</a><a href="#prices">Prices</a><a href="#services">Services</a><a href="#branches">Branches</a><a href="#faq">FAQ</a></nav>
 <a class="pill message" href="https://m.me/IridaOptical" target="_blank" rel="noopener noreferrer" aria-label="Message us on Messenger (opens a new tab)"><svg aria-hidden="true"><use href="#chat"/></svg>Message us <svg class="up"><use href="#arrow"/></svg></a><div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main">
@@ -121,12 +123,59 @@
 </div>
 </section>
 <section id="studio" class="block split">
-<div><h2>A closer <em>look.</em></h2><p>Explore the angled rims of Kai and the double bridge of Miles. Tap the photo to see the details.</p>
-<div class="finishes" role="group" aria-label="Choose a frame" hidden><button type="button" data-photo="assets/kai-silver.jpg" data-description="Angular wire rims with a curved bridge." aria-pressed="true">Kai · Silver</button>
-<button type="button" data-photo="assets/kai-rose.jpg" data-description="A rose-toned finish outlines the faceted lenses." aria-pressed="false">Kai · Rose</button>
-<button type="button" data-photo="assets/miles-silver.jpg" data-description="Rectangular lenses sit beneath a slim double bridge." aria-pressed="false">Miles · Silver</button>
-<button type="button" data-photo="assets/miles-dark.jpg" data-description="Dark rims trace the rectangular silhouette." aria-pressed="false">Miles · Dark</button></div></div>
-<figure class="spotlight"><a href="assets/kai-silver.jpg" aria-label="Enlarge Kai · Silver"><img src="assets/kai-silver.jpg" width="1946" height="1946" loading="lazy" alt="Kai in silver with angular wire rims"></a><figcaption aria-live="polite">Kai · Silver</figcaption></figure></section>
+<div><h2>A closer <em>look.</em></h2><p>A simple guide to our lenses. Choose one to see how it works.</p>
+<div class="finishes" role="group" aria-label="Choose a lens" hidden><button type="button" data-lens="single" aria-pressed="true">Single vision</button>
+<button type="button" data-lens="bifocal" aria-pressed="false">Bifocal</button>
+<button type="button" data-lens="progressive" aria-pressed="false">Progressive</button>
+<button type="button" data-lens="myopia" aria-pressed="false">Myopia control</button>
+<button type="button" data-lens="thin" aria-pressed="false">Thin lens</button></div></div>
+<div class="lens-guide">
+<figure class="lens" id="lens-single">
+<div class="lens-art"><img src="assets/lens-guide.jpg" width="1400" height="792" loading="lazy" alt="Glasses with single vision lenses. The whole lens has one prescription.">
+<svg viewBox="190 640 1520 860" aria-hidden="true"><defs><clipPath id="sv-left"><path d="M306,1025Q300,980 309,940Q318,900 339,870Q360,840 395,826Q430,812 480,810Q530,808 578,816Q625,824 660,845Q695,866 719,898Q743,930 750,970Q757,1010 755,1053Q752,1095 732,1138Q712,1180 676,1210Q640,1240 590,1251Q540,1262 488,1250Q435,1238 398,1202Q360,1165 336,1118Q312,1070 306,1025Z"/></clipPath><clipPath id="sv-right"><path d="M958,1038Q960,1000 955,965Q950,930 970,901Q990,872 1025,853Q1060,833 1135,824Q1210,815 1280,824Q1350,832 1389,859Q1428,885 1451,923Q1474,960 1477,1005Q1480,1050 1468,1100Q1456,1150 1428,1193Q1400,1236 1360,1266Q1320,1296 1268,1302Q1215,1307 1163,1300Q1110,1292 1075,1264Q1040,1236 1013,1196Q985,1155 970,1115Q955,1075 958,1038Z"/></clipPath></defs>
+<g clip-path="url(#sv-left)"><path fill="#7f9d58" opacity="0.42" d="M220 760h620v580h-620z"/></g><g clip-path="url(#sv-right)"><path fill="#7f9d58" opacity="0.42" d="M904 760h620v580h-620z"/></g></svg>
+<span class="tag-on" style="left:67.4%;top:48.8%">One prescription</span></div>
+<figcaption><h3>Single vision</h3><p>The whole lens has one prescription, for seeing far or for reading.</p>
+<dl><div><dt style="--dot:#7f9d58">One prescription</dt><dd>The same power from edge to edge</dd></div></dl></figcaption>
+</figure>
+<figure class="lens" id="lens-bifocal">
+<div class="lens-art"><img src="assets/lens-guide.jpg" width="1400" height="792" loading="lazy" alt="Glasses with bifocal lenses. Distance is the main lens and near is a smaller area at the bottom with a visible line.">
+<svg viewBox="190 640 1520 860" aria-hidden="true"><defs><clipPath id="bf-left"><path d="M306,1025Q300,980 309,940Q318,900 339,870Q360,840 395,826Q430,812 480,810Q530,808 578,816Q625,824 660,845Q695,866 719,898Q743,930 750,970Q757,1010 755,1053Q752,1095 732,1138Q712,1180 676,1210Q640,1240 590,1251Q540,1262 488,1250Q435,1238 398,1202Q360,1165 336,1118Q312,1070 306,1025Z"/></clipPath><clipPath id="bf-right"><path d="M958,1038Q960,1000 955,965Q950,930 970,901Q990,872 1025,853Q1060,833 1135,824Q1210,815 1280,824Q1350,832 1389,859Q1428,885 1451,923Q1474,960 1477,1005Q1480,1050 1468,1100Q1456,1150 1428,1193Q1400,1236 1360,1266Q1320,1296 1268,1302Q1215,1307 1163,1300Q1110,1292 1075,1264Q1040,1236 1013,1196Q985,1155 970,1115Q955,1075 958,1038Z"/></clipPath></defs>
+<g clip-path="url(#bf-left)"><path fill="#7f9d58" opacity="0.42" d="M220 760h620v580h-620z"/><path d="M408 1115H652Q652 1285 530 1285Q408 1285 408 1115Z" fill="#eed0bd"/><path d="M408 1115H652Q652 1285 530 1285Q408 1285 408 1115Z" fill="#b5683f" fill-opacity=".45" stroke="#74401f" stroke-width="4"/></g><g clip-path="url(#bf-right)"><path fill="#7f9d58" opacity="0.42" d="M904 760h620v580h-620z"/><path d="M1092 1115H1336Q1336 1285 1214 1285Q1092 1285 1092 1115Z" fill="#eed0bd"/><path d="M1092 1115H1336Q1336 1285 1214 1285Q1092 1285 1092 1115Z" fill="#b5683f" fill-opacity=".45" stroke="#74401f" stroke-width="4"/></g><path d="M352 1345 440 1115" stroke="#232320" stroke-width="3" fill="none"/><circle cx="440" cy="1115" r="8" fill="#232320"/></svg>
+<span class="tag-on" style="left:67.4%;top:37%">Distance</span><span class="tag-on" style="left:67.4%;top:63.5%">Near</span><span class="tag-on" style="left:12.5%;top:84%">Visible line</span></div>
+<figcaption><h3>Bifocal</h3><p>Two distances in one lens, with a line you can see between them.</p>
+<dl><div><dt style="--dot:#7f9d58">Distance</dt><dd>Main part of the lens, for looking far</dd></div>
+<div><dt style="--dot:#b5683f">Near</dt><dd>Lower part, for reading and your phone</dd></div></dl></figcaption>
+</figure>
+<figure class="lens" id="lens-progressive">
+<div class="lens-art"><img src="assets/lens-guide.jpg" width="1400" height="792" loading="lazy" alt="Glasses with progressive lenses. Distance is at the top, intermediate in the middle, near at the bottom and soft edges at the sides.">
+<svg viewBox="190 640 1520 860" aria-hidden="true"><defs><clipPath id="pg-left"><path d="M306,1025Q300,980 309,940Q318,900 339,870Q360,840 395,826Q430,812 480,810Q530,808 578,816Q625,824 660,845Q695,866 719,898Q743,930 750,970Q757,1010 755,1053Q752,1095 732,1138Q712,1180 676,1210Q640,1240 590,1251Q540,1262 488,1250Q435,1238 398,1202Q360,1165 336,1118Q312,1070 306,1025Z"/></clipPath><clipPath id="pg-right"><path d="M958,1038Q960,1000 955,965Q950,930 970,901Q990,872 1025,853Q1060,833 1135,824Q1210,815 1280,824Q1350,832 1389,859Q1428,885 1451,923Q1474,960 1477,1005Q1480,1050 1468,1100Q1456,1150 1428,1193Q1400,1236 1360,1266Q1320,1296 1268,1302Q1215,1307 1163,1300Q1110,1292 1075,1264Q1040,1236 1013,1196Q985,1155 970,1115Q955,1075 958,1038Z"/></clipPath><linearGradient id="pg-zones" gradientUnits="userSpaceOnUse" x1="0" y1="810" x2="0" y2="1300"><stop offset=".3" stop-color="#7f9d58"/><stop offset=".47" stop-color="#d9a93f"/><stop offset=".62" stop-color="#d9a93f"/><stop offset=".8" stop-color="#b5683f"/></linearGradient></defs>
+<g clip-path="url(#pg-left)"><path fill="#6b665c" opacity="0.16" d="M220 760h620v580h-620z"/><path fill="url(#pg-zones)" opacity=".5" d="M200,780H860V960Q590,1010 588,1075Q590,1120 658,1170Q705,1240 650,1330H410Q355,1240 402,1170Q470,1120 472,1075Q470,1010 200,960Z"/></g><g clip-path="url(#pg-right)"><path fill="#6b665c" opacity="0.16" d="M904 760h620v580h-620z"/><path fill="url(#pg-zones)" opacity=".5" d="M884,780H1544V960Q1274,1010 1272,1075Q1274,1120 1342,1170Q1389,1240 1334,1330H1094Q1039,1240 1086,1170Q1154,1120 1156,1075Q1154,1010 884,960Z"/></g><path d="M352 1345 380 1135" stroke="#232320" stroke-width="3" fill="none"/><circle cx="380" cy="1135" r="8" fill="#232320"/></svg>
+<span class="tag-on" style="left:67.4%;top:36.5%">Distance</span><span class="tag-on" style="left:67.4%;top:50.6%">Intermediate</span><span class="tag-on" style="left:67.4%;top:66%">Near</span><span class="tag-on" style="left:11.5%;top:84%">Soft edges</span></div>
+<figcaption><h3>Progressive</h3><p>Three distances in one lens, like a trifocal, but seamless. The power increases gradually with no visible line.</p>
+<dl><div><dt style="--dot:#7f9d58">Distance</dt><dd>Driving, walking, watching TV</dd></div>
+<div><dt style="--dot:#d9a93f">Intermediate</dt><dd>Computer, kitchen counter</dd></div>
+<div><dt style="--dot:#b5683f">Near</dt><dd>Reading, phone</dd></div>
+<div><dt style="--dot:#a5a198">Soft edges</dt><dd>Less clear, so turn your head to look sideways</dd></div></dl></figcaption>
+</figure>
+<figure class="lens" id="lens-myopia">
+<div class="lens-art"><img src="assets/lens-guide.jpg" width="1400" height="792" loading="lazy" alt="Glasses with myopia control lenses. A small clear centre is surrounded by rings of tiny lenslets.">
+<svg viewBox="190 640 1520 860" aria-hidden="true"><defs><clipPath id="my-left"><path d="M306,1025Q300,980 309,940Q318,900 339,870Q360,840 395,826Q430,812 480,810Q530,808 578,816Q625,824 660,845Q695,866 719,898Q743,930 750,970Q757,1010 755,1053Q752,1095 732,1138Q712,1180 676,1210Q640,1240 590,1251Q540,1262 488,1250Q435,1238 398,1202Q360,1165 336,1118Q312,1070 306,1025Z"/></clipPath><clipPath id="my-right"><path d="M958,1038Q960,1000 955,965Q950,930 970,901Q990,872 1025,853Q1060,833 1135,824Q1210,815 1280,824Q1350,832 1389,859Q1428,885 1451,923Q1474,960 1477,1005Q1480,1050 1468,1100Q1456,1150 1428,1193Q1400,1236 1360,1266Q1320,1296 1268,1302Q1215,1307 1163,1300Q1110,1292 1075,1264Q1040,1236 1013,1196Q985,1155 970,1115Q955,1075 958,1038Z"/></clipPath><mask id="my-logo" maskUnits="userSpaceOnUse" x="190" y="640" width="1520" height="860"><path fill="#fff" d="M190 640h1520v860H190z"/><path d="M1100 838h230v52h-230z"/></mask></defs>
+<g clip-path="url(#my-left)"><path fill="#7f9d58" opacity="0.2" d="M220 760h620v580h-620z"/><g mask="url(#my-logo)"><g fill="none" stroke="#4f7030" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 17"><circle cx="530" cy="1035" r="66"/><circle cx="530" cy="1035" r="86"/><circle cx="530" cy="1035" r="106"/><circle cx="530" cy="1035" r="126"/><circle cx="530" cy="1035" r="146"/><circle cx="530" cy="1035" r="166"/><circle cx="530" cy="1035" r="186"/><circle cx="530" cy="1035" r="206"/></g></g><circle cx="530" cy="1035" r="48" fill="#fff" fill-opacity=".85" stroke="#4f7030" stroke-width="3"/></g><g clip-path="url(#my-right)"><path fill="#7f9d58" opacity="0.2" d="M904 760h620v580h-620z"/><g mask="url(#my-logo)"><g fill="none" stroke="#4f7030" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 17"><circle cx="1214" cy="1060" r="66"/><circle cx="1214" cy="1060" r="86"/><circle cx="1214" cy="1060" r="106"/><circle cx="1214" cy="1060" r="126"/><circle cx="1214" cy="1060" r="146"/><circle cx="1214" cy="1060" r="166"/><circle cx="1214" cy="1060" r="186"/><circle cx="1214" cy="1060" r="206"/></g></g><circle cx="1214" cy="1060" r="48" fill="#fff" fill-opacity=".85" stroke="#4f7030" stroke-width="3"/></g><path d="M388 1362 530 1035" stroke="#232320" stroke-width="3" fill="none"/><circle cx="530" cy="1035" r="8" fill="#232320"/><path d="M1482 1400 1345 1150" stroke="#232320" stroke-width="3" fill="none"/><circle cx="1345" cy="1150" r="8" fill="#232320"/></svg>
+<span class="tag-on" style="left:13%;top:84%">Clear centre</span><span class="tag-on" style="left:85%;top:90%">Tiny lenslets</span></div>
+<figcaption><h3>Myopia control</h3><p>For children whose nearsightedness is getting worse. These lenses are designed to help slow it down.</p>
+<dl><div><dt style="--dot:#fff">Clear centre</dt><dd>Corrects vision so your child sees clearly</dd></div>
+<div><dt style="--dot:#7f9d58">Tiny lenslets</dt><dd>Rings around the centre that help slow myopia. They are hard to see in real life.</dd></div></dl>
+<div class="product"><img src="assets/stellest-box.jpg" width="1000" height="490" loading="lazy" alt="Essilor Stellest lens box at Irida Optical"><div><h4>Essilor Stellest</h4><p>The myopia control lens we offer. Our optometrist will check if it suits your child.</p></div></div></figcaption>
+</figure>
+<figure class="lens" id="lens-thin">
+<div class="lens-art drawn"><svg viewBox="0 0 600 340" role="img" aria-label="Four lenses of the same prescription seen from the side. The edge gets thinner from 1.50 to 1.61, 1.67 and 1.74."><defs><linearGradient id="lens-glass" x2="1"><stop stop-color="#e6efe2"/><stop offset="1" stop-color="#b3c8a4"/></linearGradient></defs>
+<g stroke="#4b5a3d" stroke-width="2" stroke-linejoin="round" fill="url(#lens-glass)"><path d="M37 62Q9 168 37 274H127Q-61 168 127 62Z"/><path d="M194 62Q166 168 194 274H270Q110 168 270 62Z"/><path d="M347 62Q319 168 347 274H417Q269 168 417 62Z"/><path d="M500 62Q472 168 500 274H564Q428 168 564 62Z"/></g><path d="M37 286v12h90v-12M194 286v12h76v-12M347 286v12h70v-12M500 286v12h64v-12" stroke="#232320" stroke-width="2" fill="none"/></svg>
+<span class="tag-on" style="left:20.3%;top:9%">1.50</span><span class="tag-on" style="left:20.3%;top:93%">Standard</span><span class="tag-on strong" style="left:40.7%;top:9%">1.61</span><span class="tag-on strong" style="left:40.7%;top:93%">Thin</span><span class="tag-on strong" style="left:61.2%;top:9%">1.67</span><span class="tag-on strong" style="left:61.2%;top:93%">Ultra thin</span><span class="tag-on strong" style="left:81.7%;top:9%">1.74</span><span class="tag-on strong" style="left:81.7%;top:93%">Thinnest</span></div>
+<figcaption><h3>Thin lens: 1.61, 1.67 and 1.74</h3><p>The number is the lens index. A higher index bends light more, so the lens can be thinner for the same prescription. It helps most with higher grades.</p>
+<p class="note">Drawing of lenses for nearsightedness. Actual thickness may vary depending on the frame size.</p></figcaption>
+</figure>
+</div></section>
 <section id="gallery" class="block">
 
 <div class="heading"><h2>The frame <em>gallery.</em></h2><p>Open a photo for a closer look.</p></div>
@@ -180,9 +229,20 @@
 <p><strong>50% off</strong>Your next pair when you buy one.</p>
 <small>Terms and conditions apply. Message us for details.</small></div>
 </section>
+<section id="services" class="block split">
+<div><h2>Our <em>services.</em></h2><p>Eye tests done by licensed optometrists. Not sure which one you need? Message us and we will help you choose.</p>
+<a class="line" href="https://m.me/IridaOptical" target="_blank" rel="noopener noreferrer">Ask about an eye test <svg><use href="#arrow"/></svg></a></div>
+<ul class="tests">
+<li><h3>Visual acuity test</h3><p>Shows how clearly you see, using a letter chart.</p></li>
+<li><h3>Automated refraction</h3><p>A machine gives a first reading of your prescription.</p></li>
+<li><h3>Subjective refraction</h3><p>You compare lenses and tell us which looks clearer, to fine-tune your prescription.</p></li>
+<li><h3>Color vision test</h3><p>The Ishihara test. You read numbers hidden in dot patterns.</p></li>
+<li><h3>Cycloplegic refraction <span class="by-appointment">By appointment only</span></h3><p>Eye drops relax your focus before we check your prescription.</p></li>
+</ul>
+</section>
 <section id="branches" class="block split">
 <div><h2>Where to <em>visit.</em></h2></div>
-<div id="planner"><a class="branch" href="https://www.google.com/maps/search/?api=1&amp;query=Irida+Specs+Optical+and+Cafe%2C+73E+Daang+Bakal%2C+Shaw+Blvd%2C+Mandaluyong+City%2C+Metro+Manila" target="_blank" rel="noopener noreferrer" aria-label="View Irida Specs Optical and Cafe on Google Maps (opens a new tab)"><svg aria-hidden="true"><use href="#pin"/></svg><span>Mandaluyong<span class="address">73E Daang Bakal, Shaw Blvd., in front of JRU traffic light.</span></span><small>View on Maps ↗</small></a><a class="branch" href="https://www.google.com/maps/search/?api=1&amp;query=Irida+Optical+-+Marikina%2C+38+Bayan-Bayanan+Ave%2C+Marikina%2C+1807+Metro+Manila" target="_blank" rel="noopener noreferrer" aria-label="View Irida Optical - Marikina on Google Maps (opens a new tab)"><svg aria-hidden="true"><use href="#pin"/></svg><span>Marikina<span class="address">38 Bayan-Bayanan Ave., in front of St. Vincent Hospital.</span></span><small>View on Maps ↗</small></a>
+<div id="planner"><a class="branch" href="https://www.google.com/maps/search/?api=1&amp;query=Irida+Specs+Optical+and+Cafe%2C+73E+Daang+Bakal%2C+Shaw+Blvd%2C+Mandaluyong+City%2C+Metro+Manila" target="_blank" rel="noopener noreferrer" aria-label="View Irida Specs Optical and Cafe on Google Maps (opens a new tab)"><svg aria-hidden="true"><use href="#pin"/></svg><span>Mandaluyong<span class="address">73E Daang Bakal, Shaw Blvd., in front of JRU traffic light.</span></span><small>View on Maps ↗</small></a><div class="branch-phone"><a href="tel:+639462163090" aria-label="Call Irida Optical Mandaluyong, 0946 216 3090">Call 0946 216 3090</a></div><a class="branch" href="https://www.google.com/maps/search/?api=1&amp;query=Irida+Optical+-+Marikina%2C+38+Bayan-Bayanan+Ave%2C+Marikina%2C+1807+Metro+Manila" target="_blank" rel="noopener noreferrer" aria-label="View Irida Optical - Marikina on Google Maps (opens a new tab)"><svg aria-hidden="true"><use href="#pin"/></svg><span>Marikina<span class="address">38 Bayan-Bayanan Ave., in front of St. Vincent Hospital.</span></span><small>View on Maps ↗</small></a><div class="branch-phone"><a href="tel:+639462805967" aria-label="Call Irida Optical Marikina, 0946 280 5967">Call 0946 280 5967</a></div>
 <p>Open daily<br>Monday–Friday: 10:30 AM–5:00 PM<br>Saturday–Sunday: 10:30 AM–6:00 PM<span class="closure" data-until="2027-01-02T00:00:00+08:00">Closed on December 31 and January 1</span></p></div>
 
 </section>
@@ -196,7 +256,7 @@
 </main>
 <footer id="contact">
 <div class="footlinks"><a href="#top" class="logo"><img src="assets/logo.svg" width="220" height="140" alt="Irida Optical home"></a>
-<div><strong>Explore</strong><a href="#gallery">Gallery</a><a href="#visit">Your visit</a><a href="#prices">Prices</a></div>
+<div><strong>Explore</strong><a href="#gallery">Gallery</a><a href="#visit">Your visit</a><a href="#prices">Prices</a><a href="#services">Services</a></div>
 <div><strong>Visit</strong><a href="#branches">Branches</a><a href="#faq">FAQ</a></div>
 <div><strong>Get in touch</strong><div class="socials">
 <a href="https://www.facebook.com/IridaOptical/" target="_blank" rel="noopener noreferrer" aria-label="Irida Optical on Facebook (opens a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.8 22v-8.8h2.9l.5-3.4h-3.4V7.6c0-1 .3-1.6 1.7-1.6h1.8V3.1a22 22 0 0 0-2.6-.2c-2.6 0-4.4 1.6-4.4 4.5v2.4H7.4v3.4h2.9V22z"/></svg><span>Facebook</span><svg class="social-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -204,7 +264,7 @@
 
 
 <div class="about"><p class="motto">Vision redefined.</p>
-<p><strong>Branches</strong>Irida Optical – Mandaluyong<br>Irida Optical – Marikina</p>
+<p><strong>Branches</strong>Mandaluyong: <a href="tel:+639462163090">0946 216 3090</a><br>Marikina: <a href="tel:+639462805967">0946 280 5967</a></p>
 <p><strong>We are open daily</strong>Monday–Friday: 10:30 AM–5:00 PM<br>Saturday–Sunday: 10:30 AM–6:00 PM<br>Message us or walk in today.</p>
 <p><strong>Licensed eye doctors</strong>DTI &amp; FDA registered</p></div>
 <div class="fine"><span>© 2026 Irida Optical. All rights reserved.</span><a href="#top">Back to top ↑</a></div>

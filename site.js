@@ -66,21 +66,17 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const spotlight = $('.spotlight a');
-const frameOptions = all('#studio .finishes button');
-let activeFrame = frameOptions[0];
-$('#studio .finishes').hidden = false;
-for (const option of frameOptions) {
-  option.onclick = () => {
-    activeFrame = option;
-    for (const button of frameOptions) button.setAttribute('aria-pressed', String(button === option));
-    spotlight.href = option.dataset.photo;
-    spotlight.querySelector('img').src = option.dataset.photo;
-    spotlight.querySelector('img').alt = option.textContent + '. ' + option.dataset.description;
-    spotlight.setAttribute('aria-label', 'Enlarge ' + option.textContent);
-    $('.spotlight figcaption').textContent = option.textContent;
-  };
+// All lenses show without JavaScript; the buttons switch between them.
+const lensButtons = all('#studio .finishes button');
+function showLens(name) {
+  for (const button of lensButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.lens === name));
+    $('#lens-' + button.dataset.lens).hidden = button.dataset.lens !== name;
+  }
 }
+for (const button of lensButtons) button.onclick = () => showLens(button.dataset.lens);
+$('#studio .finishes').hidden = false;
+showLens(lensButtons[0].dataset.lens);
 const items = all('.item');
 let gallery = all('.item > a');
 let prepareGridReveal = () => {};
@@ -187,7 +183,7 @@ function openListing(link) {
   showPanel(detail,link);
   $('.listing-scroll').scrollTop = 0;
 }
-for (const link of [...gallery,spotlight]) {
+for (const link of gallery) {
   link.setAttribute('aria-haspopup','dialog');
   const name = link.parentElement.querySelector('h3')?.textContent;
   if (name) {
@@ -244,7 +240,7 @@ for (const dialog of [detail,viewer]) {
 // Observe layout boxes; transforms only decorate their children or their entry.
 if ('IntersectionObserver' in window && Element.prototype.animate) {
   const played = new WeakSet(), effects = new Map();
-  const selector='#studio > div,#studio figure,#gallery .heading,#gallery .tools,.item,#visit .still,#visit h2,#visit li,#prices > div,#branches > div:first-child,.branch,#faq > div:first-child,#faq details';
+  const selector='#services > div,#services li,#studio > div,#gallery .heading,#gallery .tools,.item,#visit .still,#visit h2,#visit li,#prices > div,#branches > div:first-child,.branch,#faq > div:first-child,#faq details';
   const nodes=all(selector), ready=new Set();
   function show(el) {
     ready.delete(el);
