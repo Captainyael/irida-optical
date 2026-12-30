@@ -731,3 +731,13 @@ header.raised{box-shadow:inset 0 -1px 0 #ffffff99,0 2px 10px #29292414}
 #music :focus-visible{outline-color:white;outline-offset:-4px;border-radius:16px}
 #music-open{position:fixed;right:20px;bottom:20px;z-index:6;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:white;box-shadow:0 8px 22px #0004}
 @media(max-width:650px){#music,#music-open{right:12px;bottom:12px}}
+/* Ratings: Google and Facebook numbers checked on December 30, 2026. */
+#ratings{background:#e6ebd6}
+#ratings ul{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:clamp(20px,2.4vw,40px) var(--edge);list-style:none}
+#ratings li{display:block;margin:0;padding:0;border:0}
+#ratings li:before{content:none}
+#ratings li+li{border-left:1px solid #23232026}
+#ratings a{display:block;padding:10px 8px;text-align:center;color:var(--ink)}
+#ratings strong{display:block;font:400 clamp(40px,4.4vw,68px)/1.05 var(--serif);letter-spacing:-.04em}
+#ratings span{display:block;margin-top:8px;font:500 clamp(13.5px,1.15vw,17px)/1.45 var(--ui);color:#45483b}
+#ratings a:hover span{text-decoration:underline;text-underline-offset:3px}
