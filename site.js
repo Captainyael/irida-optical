@@ -551,6 +551,34 @@ if ('IntersectionObserver' in window && !reduced.matches) {
     });
   },{threshold:.25}).observe(ratings);
 }
+// Click names for Google Analytics (Reports, Engagement, Events): what was clicked and where, never who.
+const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const clickName = target => {
+  const item = target.closest('a,button,summary');
+  if (!item) return '';
+  if (item.matches('summary')) return item.parentElement.open ? '' : 'faq_' + slug(item.textContent);
+  if (item.dataset.lens) return 'lens_' + slug(item.dataset.lens);
+  if (item.dataset.reel) return 'reel_' + slug(item.getAttribute('aria-label').replace('Watch the reel: ',''));
+  if (item.matches('.music-play')) return $('#music').classList.contains('playing') ? '' : 'music_play';
+  if (!item.href) return '';
+  const id = item.closest('section')?.id;
+  const place = item.closest('header') ? 'header' : item.closest('footer') ? 'footer' : id === 'visit' ? 'collection' : id || 'page';
+  const link = new URL(item.href);
+  const branch = /marikina|9462163090/i.test(link.href) ? 'marikina' : 'mandaluyong';
+  if (link.protocol === 'tel:') return 'call_' + branch;
+  if (link.host === 'm.me') return 'message_' + place;
+  if (/google\./.test(link.host)) return (place === 'ratings' || place === 'reviews' ? 'reviews_' : 'directions_') + branch;
+  if (/facebook\./.test(link.host)) return item.matches('.reel-link') ? 'reel_open_in_facebook' : 'facebook_' + place;
+  if (/instagram\./.test(link.host)) return 'instagram_' + place;
+  if (/soundcloud\./.test(link.host)) return 'soundcloud';
+  const words = slug(item.textContent) || 'home';
+  return item.closest('header') ? 'menu_' + words : item.closest('footer') ? 'footer_' + words : 'button_' + words;
+};
+document.addEventListener('click',event => {
+  const name = event.target instanceof Element && clickName(event.target);
+  if (name && window.gtag) gtag('event',name.slice(0,40).replace(/_$/,''));
+},true);
+
 // Browsers may keep an old copy of this page for 10 minutes. Ask the server for the newest one,
 // and reload once if its ?v= number is higher. Never while a reel is open or music is playing.
 const versionOf = text => text.match(/site\.js\?v=(\w+)/)?.[1] || '';
