@@ -528,5 +528,28 @@ function music() {
   minimize(saved('music-small'));
   document.head.append(script);
 }
+// Ratings count up once, when the strip comes into view. The page itself always holds the real numbers.
+if ('IntersectionObserver' in window && !reduced.matches) {
+  const ratings = $('#ratings');
+  const numbers = all('#ratings strong').map(el => {
+    const final = el.textContent, value = parseFloat(final);
+    return {el,final,value,digits:final.includes('.') ? 1 : 0,unit:final.replace(/[\d.]/g,'')};
+  });
+  const draw = part => {
+    for (const {el,final,value,digits,unit} of numbers) el.textContent = part >= 1 ? final : (value*part).toFixed(digits) + unit;
+  };
+  draw(0);
+  new IntersectionObserver(([entry],observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    let start;
+    requestAnimationFrame(function step(now) {
+      start ??= now;
+      const time = Math.min((now-start)/1800,1);
+      draw(1-(1-time)**3);
+      if (time < 1) requestAnimationFrame(step);
+    });
+  },{threshold:.5}).observe(ratings);
+}
 if (document.readyState === 'complete') music();
 else window.addEventListener('load',music);

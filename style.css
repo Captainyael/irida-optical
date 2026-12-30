@@ -738,8 +738,8 @@ header.raised{box-shadow:inset 0 -1px 0 #ffffff99,0 2px 10px #29292414}
 #ratings li:before{content:none}
 #ratings li+li{border-left:1px solid #23232026}
 #ratings a{display:block;padding:10px 8px;text-align:center;color:var(--ink)}
-#ratings strong{display:block;font:400 clamp(40px,4.4vw,68px)/1.05 var(--serif);letter-spacing:-.04em}
-#ratings span{display:block;margin-top:8px;font:500 clamp(13.5px,1.15vw,17px)/1.45 var(--ui);color:#45483b}
+#ratings strong{display:block;font:400 clamp(52px,6.2vw,100px)/1 var(--serif);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#ratings span{display:block;margin-top:10px;font:550 clamp(15px,1.45vw,22px)/1.4 var(--ui);color:#383b2f}
 #ratings a:hover span{text-decoration:underline;text-underline-offset:3px}
 /* Reviews: our own short summaries of real 5-star Google reviews, never shown as quotes. */
 #reviews{padding-block:clamp(40px,4vw,72px)}
