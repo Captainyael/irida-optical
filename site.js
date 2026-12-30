@@ -444,78 +444,86 @@ window.addEventListener('load',queueHeader);
 document.addEventListener('toggle',queueHeader,true);
 updateHeader();
 
-// Music: Spotify's own small widget. Visitors signed in to Spotify can get the full song, others its preview.
+// Music: the full song from the artist's own SoundCloud account, in SoundCloud's mini player.
 // Browsers may block sound until the visitor taps, so it tries at once, then again on the first tap or key.
+// Minimizing keeps it playing; the pause button stops it, also for the next page load.
 function music() {
-  const box = $('#music'), open = $('#music-open');
+  const box = $('#music'), open = $('#music-open'), button = $('.music-play');
   const gestures = ['click','keydown'];
+  const saved = key => {try {return sessionStorage.getItem(key) === '1';} catch {return false;}};
+  const save = (key,on) => {try {sessionStorage.setItem(key,on ? '1' : '0');} catch {}};
+  const stopped = saved('music-paused');
   let player, held = false, started = false, playing = false;
-  const closed = () => box.hidden;
   function listen(on) {
     for (const type of gestures) document[on ? 'addEventListener' : 'removeEventListener'](type,first,true);
   }
   function first(event) {
-    // Leave taps that close the music, open a reel or leave the site alone.
+    // Leave taps on the music itself, on a reel and on links that leave the site alone.
     if (event.target.closest?.('#music,#music-open,#reel-view,.reels a,a[target="_blank"],a[href^="tel:"]')) return;
-    if (!started && !closed()) player.play();
+    if (!started) player.play();
   }
-  function load() {
-    box.hidden = false;
-    open.hidden = true;
-    window.onSpotifyIframeApiReady = api => api.createController($('#music-player'),
-      {uri:'spotify:track:7iaTCBWqabZxPhb1HgndsN',width:280,height:80},controller => {
-        player = controller;
-        player.addListener('ready',() => {
-          if (started) return;
-          listen(true);
-          if (!closed() && !document.hidden) player.play();
-        });
-        player.addListener('playback_update',({data}) => {
-          playing = !data.isPaused;
-          if (playing && data.position > 0) {
-            if (!started) {started = true;listen(false);}
-            if (closed()) player.pause();
-          }
-          // Start again when it ends.
-          if (started && !held && !closed() && data.duration && data.position >= data.duration - 400) player.restart();
-        });
-      });
-    const script = document.createElement('script');
-    script.src = 'https://open.spotify.com/embed/iframe-api/v1';
-    script.onerror = () => {box.hidden = true;};
-    document.head.append(script);
+  function show(on) {
+    playing = on;
+    box.classList.toggle('playing',on);
+    button.setAttribute('aria-label',on ? 'Pause music' : 'Play music');
   }
-  const remember = value => {try {sessionStorage.setItem('music',value);} catch {}};
-  box.querySelector('button').onclick = () => {
-    player?.pause();
-    listen(false);
-    held = false;
-    box.hidden = true;
-    open.hidden = false;
-    open.focus({preventScroll:true});
-    remember('off');
-  };
-  open.onclick = () => {
-    remember('on');
-    if (!player) return load();
-    box.hidden = false;
-    open.hidden = true;
-    if (started) player.resume();
+  function minimize(small) {
+    box.classList.toggle('small',small);
+    open.hidden = !small;
+    save('music-small',small);
+  }
+  $('.music-min').onclick = () => {minimize(true);open.focus({preventScroll:true});};
+  open.onclick = () => {minimize(false);button.focus({preventScroll:true});};
+  button.onclick = () => {
+    if (!player) return;
+    if (playing) player.pause();
     else player.play();
   };
-  // Quiet while a reel is open or the visitor is in another tab, then carry on.
-  function hold() {
-    if (!player || closed()) return;
-    const quiet = document.hidden || reelView.open;
-    if (quiet && playing) {held = true;player.pause();}
-    else if (!quiet && held) {held = false;player.resume();}
-  }
-  document.addEventListener('visibilitychange',hold);
-  new MutationObserver(hold).observe(reelView,{attributes:true,attributeFilter:['open']});
-  let off = false;
-  try {off = sessionStorage.getItem('music') === 'off';} catch {}
-  if (off) open.hidden = false;
-  else load();
+  // Quiet while a reel is open, then carry on.
+  new MutationObserver(() => {
+    if (!player) return;
+    if (reelView.open && playing) {held = true;player.pause();}
+    else if (!reelView.open && held) {held = false;player.play();}
+  }).observe(reelView,{attributes:true,attributeFilter:['open']});
+  const frame = document.createElement('iframe');
+  frame.title = 'Show Me the Right by NEIL FRANCES on SoundCloud';
+  frame.allow = 'autoplay';
+  frame.src = 'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F357150062&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&show_teaser=false&color=%23232320';
+  const script = document.createElement('script');
+  script.src = 'https://w.soundcloud.com/player/api.js';
+  script.onload = () => {
+    const events = SC.Widget.Events, widget = SC.Widget(frame);
+    widget.bind(events.READY,() => {
+      if (player) return;
+      player = widget;
+      player.setVolume(45);
+      if (stopped) return;
+      listen(true);
+      player.play();
+    });
+    widget.bind(events.PLAY_PROGRESS,({currentPosition}) => {
+      // Sound really started, not just requested.
+      if (!currentPosition || started) return;
+      started = true;
+      listen(false);
+      show(true);
+    });
+    widget.bind(events.PLAY,() => {
+      if (!started) return;
+      show(true);
+      save('music-paused',false);
+    });
+    widget.bind(events.PAUSE,() => {
+      show(false);
+      if (started && !held) save('music-paused',true);
+    });
+    widget.bind(events.FINISH,() => {show(false);widget.seekTo(0);widget.play();});
+  };
+  script.onerror = () => {box.hidden = open.hidden = true;};
+  $('.music-frame').append(frame);
+  box.hidden = false;
+  minimize(saved('music-small'));
+  document.head.append(script);
 }
 if (document.readyState === 'complete') music();
 else window.addEventListener('load',music);
