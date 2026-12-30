@@ -545,11 +545,11 @@ if ('IntersectionObserver' in window && !reduced.matches) {
     let start;
     requestAnimationFrame(function step(now) {
       start ??= now;
-      const time = Math.min((now-start)/1000,1);
-      draw(1-(1-time)**3);
+      const time = Math.min((now-start)/500,1);
+      draw(1-(1-time)**2);
       if (time < 1) requestAnimationFrame(step);
     });
-  },{threshold:.5}).observe(ratings);
+  },{threshold:.25}).observe(ratings);
 }
 // Browsers may keep an old copy of this page for 10 minutes. Ask the server for the newest one,
 // and reload once if its ?v= number is higher. Never while a reel is open or music is playing.
