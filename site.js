@@ -444,7 +444,8 @@ window.addEventListener('load',queueHeader);
 document.addEventListener('toggle',queueHeader,true);
 updateHeader();
 
-// Music: the full song from the artist's own SoundCloud account, in SoundCloud's mini player.
+// Music: the full song from the artist's own SoundCloud account.
+// SoundCloud's own bar stays hidden unless our play button could not start the song.
 // Browsers may block sound until the visitor taps, so it tries at once, then again on the first tap or key.
 // Minimizing keeps it playing; the pause button stops it, also for the next page load.
 function music() {
@@ -476,8 +477,9 @@ function music() {
   open.onclick = () => {minimize(false);button.focus({preventScroll:true});};
   button.onclick = () => {
     if (!player) return;
-    if (playing) player.pause();
-    else player.play();
+    if (playing) return player.pause();
+    player.play();
+    if (!started) setTimeout(() => {if (!started) box.classList.add('help');},4000);
   };
   // Quiet while a reel is open, then carry on.
   new MutationObserver(() => {
@@ -506,6 +508,7 @@ function music() {
       if (!currentPosition || started) return;
       started = true;
       listen(false);
+      box.classList.remove('help');
       show(true);
     });
     widget.bind(events.PLAY,() => {
