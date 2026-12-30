@@ -443,3 +443,79 @@ window.addEventListener('resize',queueHeader);
 window.addEventListener('load',queueHeader);
 document.addEventListener('toggle',queueHeader,true);
 updateHeader();
+
+// Music: Spotify's own small widget. Visitors signed in to Spotify can get the full song, others its preview.
+// Browsers may block sound until the visitor taps, so it tries at once, then again on the first tap or key.
+function music() {
+  const box = $('#music'), open = $('#music-open');
+  const gestures = ['click','keydown'];
+  let player, held = false, started = false, playing = false;
+  const closed = () => box.hidden;
+  function listen(on) {
+    for (const type of gestures) document[on ? 'addEventListener' : 'removeEventListener'](type,first,true);
+  }
+  function first(event) {
+    // Leave taps that close the music, open a reel or leave the site alone.
+    if (event.target.closest?.('#music,#music-open,#reel-view,.reels a,a[target="_blank"],a[href^="tel:"]')) return;
+    if (!started && !closed()) player.play();
+  }
+  function load() {
+    box.hidden = false;
+    open.hidden = true;
+    window.onSpotifyIframeApiReady = api => api.createController($('#music-player'),
+      {uri:'spotify:track:7iaTCBWqabZxPhb1HgndsN',width:280,height:80},controller => {
+        player = controller;
+        player.addListener('ready',() => {
+          if (started) return;
+          listen(true);
+          if (!closed() && !document.hidden) player.play();
+        });
+        player.addListener('playback_update',({data}) => {
+          playing = !data.isPaused;
+          if (playing && data.position > 0) {
+            if (!started) {started = true;listen(false);}
+            if (closed()) player.pause();
+          }
+          // Start again when it ends.
+          if (started && !held && !closed() && data.duration && data.position >= data.duration - 400) player.restart();
+        });
+      });
+    const script = document.createElement('script');
+    script.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    script.onerror = () => {box.hidden = true;};
+    document.head.append(script);
+  }
+  const remember = value => {try {sessionStorage.setItem('music',value);} catch {}};
+  box.querySelector('button').onclick = () => {
+    player?.pause();
+    listen(false);
+    held = false;
+    box.hidden = true;
+    open.hidden = false;
+    open.focus({preventScroll:true});
+    remember('off');
+  };
+  open.onclick = () => {
+    remember('on');
+    if (!player) return load();
+    box.hidden = false;
+    open.hidden = true;
+    if (started) player.resume();
+    else player.play();
+  };
+  // Quiet while a reel is open or the visitor is in another tab, then carry on.
+  function hold() {
+    if (!player || closed()) return;
+    const quiet = document.hidden || reelView.open;
+    if (quiet && playing) {held = true;player.pause();}
+    else if (!quiet && held) {held = false;player.resume();}
+  }
+  document.addEventListener('visibilitychange',hold);
+  new MutationObserver(hold).observe(reelView,{attributes:true,attributeFilter:['open']});
+  let off = false;
+  try {off = sessionStorage.getItem('music') === 'off';} catch {}
+  if (off) open.hidden = false;
+  else load();
+}
+if (document.readyState === 'complete') music();
+else window.addEventListener('load',music);
